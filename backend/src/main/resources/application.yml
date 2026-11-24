@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: jobtrack-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jobtrack?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:jobtrack}
+    password: ${DB_PASSWORD:jobtrack}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: ${PORT:8080}
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-to-a-long-random-32-byte-key}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origin: ${FRONTEND_URL:http://localhost:5173}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
